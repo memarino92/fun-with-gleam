@@ -1,0 +1,17 @@
+name = "web_app"
+version = "1.0.0"
+target = "erlang"
+
+# description = "A simple Wisp web app — starter for learning Gleam web dev"
+# licences = ["Apache-2.0"]
+# repository = { type = "github", user = "", repo = "" }
+
+[dependencies]
+gleam_stdlib = ">= 0.50.0 and < 2.0.0"
+gleam_http = ">= 3.5.0 and < 5.0.0"
+gleam_erlang = ">= 1.0.0 and < 2.0.0"
+gleam_json = ">= 3.0.0 and < 4.0.0"
+wisp = ">= 2.0.0 and < 3.0.0"
+mist = ">= 2.0.0 and < 6.0.0"
+[dev_dependencies]
+gleeunit = ">= 1.0.0 and < 2.0.0"

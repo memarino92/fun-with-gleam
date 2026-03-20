@@ -1,0 +1,35 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.container {
+  max-width: 720px;
+  margin: 3rem auto;
+  padding: 1rem;
+}
+
+input {
+  width: 100%;
+  max-width: 320px;
+  padding: 0.6rem 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+button {
+  border: 1px solid #cbd5e1;
+  background: white;
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+}
