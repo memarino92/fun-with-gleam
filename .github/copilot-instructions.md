@@ -26,6 +26,25 @@ This repository contains multiple small Gleam projects for learning.
 - Tests: `lustre_ui/test/lustre_ui_test.gleam`.
 - Development server: `gleam run -m lustre/dev start`.
 
+### `crud_api`
+
+- Language target: `erlang`.
+- Entry module: `crud_api/src/crud_api.gleam`.
+- Router: `crud_api/src/crud_api/router.gleam`.
+- Database module: `crud_api/src/crud_api/db.gleam`.
+- Database file: `crud_api/data/crud_api.sqlite3`.
+- Tests: `crud_api/test/crud_api_test.gleam`.
+
+### `saga_worker`
+
+- Language target: `erlang`.
+- Entry module: `saga_worker/src/saga_worker.gleam`.
+- Bus module: `saga_worker/src/saga_worker/bus.gleam`.
+- Worker module: `saga_worker/src/saga_worker/worker.gleam`.
+- Persistence module: `saga_worker/src/saga_worker/store.gleam`.
+- Database file: `saga_worker/data/saga_worker.sqlite3`.
+- Tests: `saga_worker/test/saga_worker_test.gleam`.
+
 ## Gleam + Wisp patterns to follow
 
 - Use `wisp` as the web framework and `mist` as the HTTP server.
@@ -73,6 +92,21 @@ This repository contains multiple small Gleam projects for learning.
 - For production-like examples, read secret key base from environment.
 - Prefer minimal, readable code over abstractions in learning projects.
 
+## Database patterns
+
+- For local learning projects, use SQLite via `sqlight`.
+- Keep schema creation in a dedicated module (`db.gleam`) via an `init` function.
+- Open DB connections with `sqlight.with_connection` inside request handlers.
+- Use parameterized SQL through `sqlight.query(..., with: [...])`.
+
+## Orchestration patterns
+
+- Model background work as long-lived processes (`process.spawn` + message loop).
+- Prefer explicit message types over reflection/container magic.
+- Keep side effects at process boundaries (HTTP adapters, DB store modules).
+- Persist workflow progress after each step to support crash recovery/resume.
+- On startup, enqueue resume messages from persisted unfinished runs.
+
 ## Keep this file up to date
 
 When adding new Gleam projects or discovering version/API differences, update this file with:
@@ -86,3 +120,4 @@ When adding new Gleam projects or discovering version/API differences, update th
 - `wisp/wisp_mist` is a module path inside package `wisp`.
 - For `web_app`, server startup uses `mist.start` (not `mist.start_http`).
 - Lustre dev server may require Linux file-watching tools; on Debian install `inotify-tools` if needed.
+- `sqlight.exec` does not take query parameters; use `sqlight.query` for parameterized SQL.
